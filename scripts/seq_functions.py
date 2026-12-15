@@ -21,8 +21,14 @@ def base_count(seq):
     base_counts = {'A': a_count, 'T': t_count, 'G': g_count, 'C': c_count}
     return base_counts
 
+def count_bases(seq):
+    counts = {}
+    for base in seq:
+        counts [base] = counts.get (base, 0) + 1
+    return counts 
+
 def is_usable(seq,min_length=30):
-    length = min_length >= len(seq)
+    length = min_length <= len(seq)
     return length
 
 for seq in sequences:
@@ -31,3 +37,4 @@ for seq in sequences:
     bc = base_count(seq)
     usable = is_usable(seq)
     print(f"For sequence {seq}, the GC content is {gc}%, reverse complement is {rev_comp}, base count {bc} and is usable: {usable}.")
+    print (count_bases(seq))
